@@ -16,8 +16,32 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class SortingAlgorithmsPage extends StatelessWidget {
+class SortingAlgorithmsPage extends StatefulWidget {
   const SortingAlgorithmsPage({super.key});
+
+  @override
+  State<SortingAlgorithmsPage> createState() => _SortingAlgorithmsPageState();
+}
+
+class _SortingAlgorithmsPageState extends State<SortingAlgorithmsPage> {
+  // Список из изображений сортировки
+  final List<String> _images = [
+    'assets/images/sort1.png',
+    'assets/images/sort2.png',
+    'assets/images/sort3.png',
+    'assets/images/sort4.png',
+    'assets/images/sort5.png',
+  ];
+
+  // Текущее изображение
+  int _currentIndex = 0;
+
+  // Смены изображения циклично
+  void _nextImage() {
+    setState(() {
+      _currentIndex = (_currentIndex + 1) % _images.length;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +49,11 @@ class SortingAlgorithmsPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Алгоритмы сортировки',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 22,
+            fontFamily: 'CustomTitleFont', // Подключенный шрифт
+          ),
         ),
         centerTitle: true,
         backgroundColor: Colors.lightGreenAccent,
@@ -68,23 +96,39 @@ class SortingAlgorithmsPage extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Картинка слева и нумерованный список справа
+            // картинка слева, список справа
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Левая часть
+                // Левая часть - картинка меняется по нажатию, кнопка снизу
                 Expanded(
                   flex: 1,
-                  child: Container(
-                    height: 180,
-                    padding: const EdgeInsets.all(8.0),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black, width: 1.5),
-                    ),
-                    child: Image.network(
-                      'https://img.icons8.com/?size=100&id=3617&format=png&color=000000',
-                      fit: BoxFit.contain,
-                    ),
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        onTap: _nextImage, // Смена при нажатии на изображение
+                        child: Container(
+                          height: 180,
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12.0),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.black, width: 1.5),
+                          ),
+                          child: Image.asset(
+                            _images[_currentIndex],
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: _nextImage, // Смена при нажатии на кнопку
+                          child: const Text('Следующая'),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
 

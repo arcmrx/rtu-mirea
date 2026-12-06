@@ -5,6 +5,7 @@ import '../../models/sorting_algorithm.dart';
 import '../../routes.dart';
 import '../profile_page.dart';
 import 'bloc/algorithms_bloc.dart';
+import '../../di/di.dart';
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -29,28 +30,31 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
       ProfilePage(onBackToHome: () => _onSelectTab(0)),
     ];
 
-    return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: screens,
-      ),
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: Colors.lightGreenAccent.withOpacity(0.4),
-        indicatorColor: Colors.lightGreenAccent,
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: _onSelectTab,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Главная',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Профиль',
-          ),
-        ],
+    return BlocProvider(
+      create: (_) => getIt<AlgorithmsBloc>()..add(const LoadAlgorithmsEvent()),
+      child: Scaffold(
+        body: IndexedStack(
+          index: _selectedIndex,
+          children: screens,
+        ),
+        bottomNavigationBar: NavigationBar(
+          backgroundColor: Colors.lightGreenAccent.withOpacity(0.4),
+          indicatorColor: Colors.lightGreenAccent,
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: _onSelectTab,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Главная',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Профиль',
+            ),
+          ],
+        ),
       ),
     );
   }

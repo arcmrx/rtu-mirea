@@ -1,13 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/text_field.dart';
 
-void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: RegisterPage(),
-  ));
-}
-
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
 
@@ -37,12 +30,18 @@ class _RegisterPageState extends State<RegisterPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Регистрация прошла успешно!')),
       );
+      Navigator.pop(context);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.black),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -51,7 +50,6 @@ class _RegisterPageState extends State<RegisterPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 24),
                 const Text(
                   'Регистрация',
                   textAlign: TextAlign.center,
@@ -116,7 +114,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   children: [
                     const Text('Уже есть аккаунт? '),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: () => Navigator.pop(context),
                       child: const Text(
                         'Войдите',
                         style: TextStyle(fontWeight: FontWeight.bold),

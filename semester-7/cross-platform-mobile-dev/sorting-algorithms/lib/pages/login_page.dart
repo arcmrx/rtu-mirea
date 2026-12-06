@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
+import '../routes.dart';
 import '../widgets/text_field.dart';
-
-void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: LoginPage(),
-  ));
-}
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,9 +24,7 @@ class _LoginPageState extends State<LoginPage> {
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
       FocusScope.of(context).unfocus();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Вход выполнен успешно!')),
-      );
+      Navigator.pushReplacementNamed(context, Routes.home);
     }
   }
 
@@ -101,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     const Text('Нет аккаунта? '),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: () => Navigator.pushNamed(context, Routes.register),
                       child: const Text(
                         'Зарегистрируйтесь',
                         style: TextStyle(fontWeight: FontWeight.bold),

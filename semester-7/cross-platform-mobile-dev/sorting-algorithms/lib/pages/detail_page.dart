@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
+import '../models/sorting_algorithm.dart';
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final args =
-    ModalRoute.of(context)?.settings.arguments as Map<String, String>?;
-
-    final title = args?['title'] ?? 'Алгоритм сортировки';
-    final imagePath = args?['image'] ?? 'assets/images/sort1.png';
-    final description = args?['description'] ?? 'Подробное описание алгоритма.';
+    final algorithm =
+    ModalRoute.of(context)!.settings.arguments as SortingAlgorithm;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          title,
-          style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          algorithm.title,
+          style:
+          const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: Colors.lightGreenAccent,
@@ -38,13 +36,13 @@ class DetailPage extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(imagePath, fit: BoxFit.contain),
+                  child: Image.asset(algorithm.imagePath, fit: BoxFit.contain),
                 ),
               ),
             ),
             const SizedBox(height: 24),
             Text(
-              description,
+              algorithm.fullDescription,
               style: const TextStyle(fontSize: 16, height: 1.4),
             ),
           ],
@@ -54,7 +52,6 @@ class DetailPage extends StatelessWidget {
         backgroundColor: Colors.lightGreenAccent.withOpacity(0.4),
         selectedIndex: 0,
         onDestinationSelected: (index) {
-          // Возвращаемся на основной экран и передаем индекс вкладки
           Navigator.pop(context, index);
         },
         destinations: const [

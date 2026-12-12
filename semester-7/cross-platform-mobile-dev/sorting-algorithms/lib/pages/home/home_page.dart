@@ -6,6 +6,7 @@ import '../../routes.dart';
 import '../profile_page.dart';
 import 'bloc/algorithms_bloc.dart';
 import '../../di/di.dart';
+import '../../theme/theme_toggle_action.dart';
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -81,13 +82,14 @@ class SortingAlgorithmsHomeContent extends StatelessWidget {
         title: const Text(
           'Алгоритмы сортировки',
           style: TextStyle(
-            color: Colors.black,
             fontSize: 22,
             fontFamily: 'CustomTitleFont',
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.lightGreenAccent,
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
       body: BlocBuilder<AlgorithmsBloc, AlgorithmsState>(
         builder: (context, state) {
@@ -216,7 +218,7 @@ class SortingAlgorithmsHomeContent extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.person_outline,
-                            size: 36, color: Colors.black87),
+                            size: 36),
                         SizedBox(width: 12),
                         Text(
                           'Волков А.В., ИКБО-66-23',
@@ -236,15 +238,10 @@ class SortingAlgorithmsHomeContent extends StatelessWidget {
 
   Widget _buildAlgorithmCard(BuildContext context, SortingAlgorithm item) {
     return Card(
-      elevation: 2,
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Colors.black45, width: 1),
-      ),
       child: Center(
         child: ListTile(
-          leading: const Icon(Icons.sort, color: Colors.green),
+          leading: const Icon(Icons.sort),
           title: Text(
             item.title,
             style: const TextStyle(fontWeight: FontWeight.bold),

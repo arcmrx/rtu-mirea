@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/sorting_algorithm.dart';
+import '../theme/theme_toggle_action.dart';
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
@@ -13,12 +14,12 @@ class DetailPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           algorithm.title,
-          style:
-          const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: Colors.lightGreenAccent,
-        iconTheme: const IconThemeData(color: Colors.black),
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),

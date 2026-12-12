@@ -92,7 +92,6 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         }
       },
       style: const TextStyle(
-        color: Color(0xFF192252),
         fontWeight: FontWeight.w400,
       ),
       decoration: InputDecoration(
@@ -115,7 +114,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           borderRadius: BorderRadius.circular(24.0),
         ),
         enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: Colors.black87, width: 1.5),
+          borderSide: const BorderSide(width: 1.5),
           borderRadius: BorderRadius.circular(24.0),
         ),
         focusedBorder: OutlineInputBorder(
